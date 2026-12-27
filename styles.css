@@ -1,0 +1,103 @@
+:root {
+  color-scheme: dark;
+  --ground: #142326;
+  --panel: #1d3034;
+  --line: #35494d;
+  --text: #f1ece1;
+  --muted: #a9b8b7;
+  --grind: #ef8b6b;
+  --playtime: #e8bf5a;
+  --experiment: #8fc7e8;
+  --new: #a5d08c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: 1rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: max(1.25rem, env(safe-area-inset-top)) 1rem max(2rem, env(safe-area-inset-bottom));
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+h1 { font-size: 1.25rem; font-weight: 650; }
+.sample { color: var(--muted); font-size: .875rem; }
+
+h2 {
+  margin: 1.75rem 0 .625rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.slots { display: grid; gap: .75rem; }
+
+.slot {
+  --hue: var(--grind);
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background: var(--panel);
+  border-radius: .75rem;
+}
+.slot[data-slot="playtime"] { --hue: var(--playtime); }
+.slot[data-slot="experiment"] { --hue: var(--experiment); }
+.slot[data-slot="new"] { --hue: var(--new); }
+
+.slot-name { color: var(--hue); font-size: .875rem; font-weight: 600; }
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.goal { margin-top: .375rem; color: var(--muted); text-wrap: pretty; }
+
+.foot { margin-top: auto; padding-top: .875rem; }
+.bar { display: flex; gap: 3px; }
+.segment {
+  flex: 1;
+  height: .625rem;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--hue) var(--fill), var(--line) var(--fill));
+}
+.status { margin-top: .5rem; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.is-met .status { color: var(--hue); font-weight: 600; }
+
+.is-empty { background: none; outline: 1px dashed var(--line); outline-offset: -1px; }
+.is-empty h3 { color: var(--muted); font-weight: 500; }
+
+.open-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  border-top: 1px solid var(--line);
+}
+.open-list li:last-child { border-bottom: 1px solid var(--line); }
+.open-name { overflow-wrap: anywhere; }
+.easy, .none { color: var(--muted); font-size: .875rem; }
+
+@media (min-width: 48rem) {
+  main { padding-inline: 2rem; }
+  .slots { grid-template-columns: 1fr 1fr; }
+}
